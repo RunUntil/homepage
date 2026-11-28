@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RunUntil Technologies GmbH - Full-Stack Down to the Compiler</title>
-    <meta name="description" content="Deep-tech engineering studio in Vienna. Product to web platform to browser engine to compiler -- and through every review process in between.">
+    <title>RunUntil Technologies GmbH - Independent Web Platform Engineering</title>
+    <meta name="description" content="Independent web platform engineering from Vienna. Chromium, Gecko, WebKit -- we investigate and fix problems at the layer where they originate, upstream.">
     <meta name="color-scheme" content="dark light">
 
     <!-- Favicons -->
@@ -16,8 +16,8 @@
     <!-- OpenGraph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RunUntil Technologies">
-    <meta property="og:title" content="RunUntil Technologies - Full-Stack Down to the Compiler">
-    <meta property="og:description" content="We once fixed a compiler to fix a browser bug. We run until it ships.">
+    <meta property="og:title" content="RunUntil Technologies - Independent Web Platform Engineering">
+    <meta property="og:description" content="Chromium. Gecko. WebKit. We investigate and fix web platform problems where they originate -- and upstream.">
     <meta property="og:url" content="https://www.rununtil.com/">
     <meta property="og:image" content="https://www.rununtil.com/og-image.png">
     <meta property="og:image:width" content="512">
@@ -25,8 +25,8 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="RunUntil Technologies - Full-Stack Down to the Compiler">
-    <meta name="twitter:description" content="We once fixed a compiler to fix a browser bug. We run until it ships.">
+    <meta name="twitter:title" content="RunUntil Technologies - Independent Web Platform Engineering">
+    <meta name="twitter:description" content="Chromium. Gecko. WebKit. We investigate and fix web platform problems where they originate -- and upstream.">
     <meta name="twitter:image" content="https://www.rununtil.com/og-image.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -353,6 +353,40 @@
         .gauntlet-cell h3::before { content: '[ok] '; color: var(--green); font-weight: 400; }
         .gauntlet-cell p { font-size: 0.8rem; color: var(--text-dim); }
 
+        /* Case studies */
+        .cases { margin-top: 2rem; display: flex; flex-direction: column; }
+        .case {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 1.2rem;
+            padding: 0.9rem 0;
+            border-top: 1px solid var(--border);
+            align-items: baseline;
+        }
+        .case:first-child { border-top: none; }
+        .case-tag {
+            color: var(--green);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        .case-tag.review { color: var(--accent); }
+        .case-title { color: var(--text); font-size: 0.88rem; font-weight: 600; }
+        .case-desc { color: var(--text-dim); font-size: 0.82rem; display: block; margin-top: 0.15rem; }
+        .case-desc code { color: var(--text); font-family: inherit; }
+        .case-links { margin-top: 0.35rem; font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+        .case-links a { color: var(--accent); text-decoration: none; }
+        .case-links a:hover { text-decoration: underline; }
+        .more-notes { margin-top: 1.4rem; font-size: 0.82rem; }
+        .more-notes a { color: var(--accent); text-decoration: none; }
+        .more-notes a:hover { text-decoration: underline; }
+
+        .engage-line { margin-top: 1.4rem; color: var(--text-dim); font-size: 0.78rem; }
+        .engage-line::before { content: '$ '; color: var(--green); }
+
+        @media (max-width: 640px) {
+            .case { grid-template-columns: 1fr; gap: 0.15rem; }
+        }
+
         /* CTA */
         .cta-block {
             border: 1px solid var(--border);
@@ -483,11 +517,11 @@
         <section id="depth" aria-label="Range across the stack">
             <p class="section-label">rununtil <span class="flag">--map</span> ./stack</p>
             <h2 class="section-title">Most teams stop at a boundary.<br><em>We don't have one.</em></h2>
-            <p class="section-copy">Product code, web platform, browser engine, system internals, compiler toolchain -- <strong>one head, whole stack.</strong> When the root cause moves down a layer, we follow it.</p>
+            <p class="section-copy">Independent web platform engineering. Product code, web platform, browser engine, system internals, compiler toolchain -- <strong>one head, whole stack.</strong> When the root cause moves down a layer, we follow it.</p>
             <div class="ladder">
                 <div class="ladder-row"><span class="ladder-layer">product</span><span class="ladder-desc">apps, tooling, automation -- the thing users touch</span></div>
                 <div class="ladder-row"><span class="ladder-layer">web platform</span><span class="ladder-desc">html / css / js apis, specs, web platform tests</span></div>
-                <div class="ladder-row"><span class="ladder-layer">browser engine</span><span class="ladder-desc">chromium, blink, pdfium, v8 -- rendering, loading, lifecycle</span></div>
+                <div class="ladder-row"><span class="ladder-layer">browser engine</span><span class="ladder-desc">chromium / blink, gecko, webkit, pdfium, v8 -- rendering, loading, lifecycle</span></div>
                 <div class="ladder-row"><span class="ladder-layer">system</span><span class="ladder-desc">networking, ipc, gpu, codecs, memory, sandboxing</span></div>
                 <div class="ladder-row deep"><span class="ladder-layer">toolchain</span><span class="ladder-desc">llvm, clang, rust -- yes, the compiler itself</span></div>
             </div>
@@ -519,21 +553,111 @@
             <h2 class="section-title">Writing the code is half the job.<br><em>Landing it is the other half.</em></h2>
             <p class="section-copy">Big open-source trees are guarded by review culture, owners, style rules, try bots, and standards processes. We have moved hundreds of changes through them -- we know how to get things <strong>moving</strong>.</p>
             <div class="gauntlet">
-                <div class="gauntlet-cell"><h3>upstream review</h3><p>gerrit, github, phabricator -- reviewers across chromium, llvm, and friends</p></div>
+                <div class="gauntlet-cell"><h3>upstream review</h3><p>gerrit, phabricator, github -- reviewers across chromium, gecko, webkit, llvm, and friends</p></div>
                 <div class="gauntlet-cell"><h3>owners &amp; areas</h3><p>finding the right people, splitting changes so they can say yes quickly</p></div>
                 <div class="gauntlet-cell"><h3>proof &amp; testing</h3><p>regression tests, web platform tests, fuzzers, try bots kept green</p></div>
                 <div class="gauntlet-cell"><h3>specs &amp; process</h3><p>standards positions, intents, feature flags, metrics -- shipping the official way</p></div>
             </div>
         </section>
 
+        <section id="cases" aria-label="Upstream case studies">
+            <p class="section-label">rununtil <span class="flag">--log</span> ./upstream</p>
+            <h2 class="section-title">Proof lives upstream, <em>not in a pitch deck.</em></h2>
+            <p class="section-copy">A few of the changes we've shipped or are landing across engines. Statuses are as of today -- <strong>in review</strong> means exactly that.</p>
+            <div class="cases">
+                <div class="case">
+                    <span class="case-tag review">[in review]</span>
+                    <div>
+                        <span class="case-title">Scoped view transitions, three engines</span>
+                        <span class="case-desc">Element-scoped view transitions in Gecko and WebKit, with Chromium as the reference and one shared WPT suite making interop measurable.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/cross-engine-view-transitions.html">write-up</a>
+                            <a href="https://github.com/WebKit/WebKit/pull/81741">webkit #81741</a>
+                            <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075158">gecko bug 2075158</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">Lazy loading for video &amp; audio</span>
+                        <span class="case-desc">Chromium implementation of a cross-browser standards effort (led by Squarespace) for the media <code>loading</code> attribute -- spec and WPTs included.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/chromium-video-lazy-loading.html">write-up</a>
+                            <a href="https://crrev.com/c/7511253">chromium</a>
+                            <a href="https://github.com/whatwg/html/pull/11980">html spec</a>
+                            <a href="https://github.com/web-platform-tests/wpt/pull/57051">wpt</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">HTTP 103 Early Hints timing, engine by engine</span>
+                        <span class="case-desc">Resource Timing interim-response timestamps brought to Gecko and WebKit, matching what Chromium already exposed.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/2025-chromium-contributions.html">write-up</a>
+                            <a href="https://phabricator.services.mozilla.com/D276668">gecko D276668</a>
+                            <a href="https://github.com/WebKit/WebKit/pull/55467">webkit #55467</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">JPEG XL, back in Chromium</span>
+                        <span class="case-desc">Rust-based jxl-rs decoder integration, then a year of hardening: fuzzing, animation and gain-map fixes, parallel decoding -- up to default-enablement. Built with the jxl-rs community.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/chromium-jxl-resurrection.html">write-up</a>
+                            <a href="https://www.januschka.com/chromium-jxl-one-year-later.html">one year later</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">A CSS property, the official way</span>
+                        <span class="case-desc">text-decoration-inset through parsing, inline layout, painting and shipping in Blink -- a small standards feature end to end.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/chromium-text-decoration-inset.html">write-up</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">Keeping emoji families together in vertical text</span>
+                        <span class="case-desc">An eight-year-old bug: ZWJ grapheme clusters now survive text-shaping in vertical writing modes.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/chromium-emoji-vertical-zwj.html">write-up</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="more-notes">more engineering notes, in-progress work and honest post-mortems &rarr; <a href="https://www.januschka.com">januschka.com</a></p>
+        </section>
+
+        <section id="services" aria-label="Engagements">
+            <p class="section-label">rununtil <span class="flag">--engage</span> ./how-we-can-help</p>
+            <h2 class="section-title">Blocked by the platform? <em>Commission the fix.</em></h2>
+            <p class="section-copy">When a browser bug, regression or missing platform capability affects your product, we investigate the root cause and work toward an upstream solution -- from a focused investigation to a sponsored cross-engine implementation.</p>
+            <div class="gauntlet">
+                <div class="gauntlet-cell"><h3>investigations &amp; regressions</h3><p>reproduce the issue, isolate the responsible layer, map the specs and upstream issues, and lay out a realistic path to a fix</p></div>
+                <div class="gauntlet-cell"><h3>sponsored upstream development</h3><p>a scoped feature or fix, implemented with tests, submitted upstream and shepherded through review where feasible</p></div>
+                <div class="gauntlet-cell"><h3>cross-engine &amp; standards</h3><p>comparing Blink, Gecko and WebKit behavior; contributing WPTs, implementation changes and specification feedback</p></div>
+                <div class="gauntlet-cell"><h3>ongoing engagements</h3><p>recurring, scoped access to upstream expertise -- funded project work or retainers, agreed case by case</p></div>
+            </div>
+            <p class="engage-line">describe the problem &rarr; investigate root cause &rarr; agree scope &rarr; implement &amp; test &rarr; collaborate upstream</p>
+        </section>
+
         <section aria-label="Contact">
             <div class="cta-block">
                 <p class="cta-line">rununtil --start</p>
                 <h2 class="section-title">Blocked below your codebase?<br>Need something the platform can't do yet?</h2>
-                <p class="section-copy" style="margin-bottom: 1.6rem;">Bring the problem. We'll tell you honestly which layer it lives in and what it takes to fix or build it -- all the way down if necessary.</p>
+                <p class="section-copy" style="margin-bottom: 1.6rem;">Bring the problem. We'll tell you honestly which layer it lives in and what it takes to fix or build it -- all the way down if necessary. Upstream review and release decisions always belong to the respective projects.</p>
                 <div class="cta-actions">
-                    <a class="btn primary" href="mailto:helmut@januschka.com?subject=RunUntil%20inquiry">helmut@januschka.com</a>
-                    <a class="btn ghost" href="#terminal" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to the terminal</a>
+                    <a class="btn primary" href="mailto:helmut@januschka.com?subject=RunUntil%20inquiry">Discuss a platform problem</a>
+                    <a class="btn ghost" href="mailto:helmut@januschka.com?subject=Sponsoring%20upstream%20work">Sponsor upstream work</a>
                 </div>
             </div>
         </section>
@@ -644,7 +768,7 @@
         async function intro() {
             await typeHTML(line1, '<span class="prompt">$</span> <span class="cmd">rununtil </span><span class="flag">--target</span><span class="cmd">=impossible</span>\n', 35);
             await wait(250);
-            await typeHTML(line2, '<span class="out">  building things that shouldn\'t exist...</span>\n', 18);
+            await typeHTML(line2, '<span class="out">  independent web platform engineering -- chromium / gecko / webkit</span>\n', 18);
             await wait(400);
             line3.innerHTML = '<span class="prompt">$</span> <span class="cmd">rununtil </span><span class="word" id="rot"></span>\n';
             const rot = document.getElementById('rot');
@@ -759,6 +883,7 @@ const FORTUNES = [
                     '  <span class="word">blog</span>            open januschka.com (personal)',
                     '  <span class="word">stack</span>           tech stack',
                     '  <span class="word">projects</span>        focus areas',
+                    '  <span class="word">cases</span>          upstream case studies',
                     '  <span class="word">fortune</span>         words of wisdom from the build queue',
                     '  <span class="word">cowsay</span> &lt;msg&gt;    moo.',
                     '  <span class="word">coffee</span>          critical infrastructure',
@@ -774,10 +899,11 @@ const FORTUNES = [
             about() {
                 return [
                     'RunUntil Technologies GmbH',
-                    '  -- consulting & browser engineering',
+                    '  -- independent web platform engineering',
+                    '  -- chromium . gecko . webkit . web standards . upstream',
                     '  -- based in vienna, austria',
                     '',
-                    '  <span class="link" data-cmd="contact">contact</span> for inquiries.'
+                    '  <span class="link" data-cmd="cases">cases</span> for proof, <span class="link" data-cmd="contact">contact</span> for inquiries.'
                 ].join('\n');
             },
             contact() {
@@ -798,19 +924,32 @@ const FORTUNES = [
 stack() {
                 return [
                     '  languages : C++  Rust  TypeScript  Python',
-                    '  platforms : chromium  blink  pdfium  llvm  v8',
+                    '  engines   : chromium/blink  gecko  webkit  pdfium  v8',
                     '  systems   : wayland  vaapi  dns  ipc  shared-memory',
-                    '  tooling   : clang-tidy  gerrit  git  pi'
+                    '  standards : w3c/whatwg specs  web platform tests',
+                    '  tooling   : clang-tidy  gerrit  phabricator  git  pi'
                 ].join('\n');
             },
             projects() {
                 return [
                     '- chromium / blink / pdfium engineering',
-                    '- web platform features (lazy media, focus, speculation rules)',
+                    '- gecko and webkit upstream contributions',
+                    '- web platform features (lazy media, view transitions, focus, speculation rules)',
                     '- video / codec work (av1, jpeg xl, vaapi)',
                     '- networking internals (https-rr, hev3)',
                     '- llvm / clang-tidy checks',
                     '- developer tooling and ai-assisted workflows'
+                ].join('\n');
+            },
+            cases() {
+                return [
+                    '  <span class="ok">[landed]</span>     media lazy loading -- <span class="link" data-href="https://crrev.com/c/7511253">chromium</span> + <span class="link" data-href="https://github.com/whatwg/html/pull/11980">spec</span> + <span class="link" data-href="https://github.com/web-platform-tests/wpt/pull/57051">wpt</span>',
+                    '  <span class="ok">[landed]</span>     early hints timing -- <span class="link" data-href="https://phabricator.services.mozilla.com/D276668">gecko</span> + <span class="link" data-href="https://github.com/WebKit/WebKit/pull/55467">webkit</span>',
+                    '  <span class="ok">[landed]</span>     jpeg xl in chromium (jxl-rs) -- <span class="link" data-href="https://www.januschka.com/chromium-jxl-one-year-later.html">write-up</span>',
+                    '  <span class="ok">[landed]</span>     css text-decoration-inset -- <span class="link" data-href="https://www.januschka.com/chromium-text-decoration-inset.html">write-up</span>',
+                    '  <span class="word">[review]</span>    scoped view transitions -- <span class="link" data-href="https://github.com/WebKit/WebKit/pull/81741">webkit</span> + <span class="link" data-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075158">gecko</span>',
+                    '',
+                    '  more: <span class="link" data-href="https://www.januschka.com">januschka.com</span>'
                 ].join('\n');
             },
 fortune() {
@@ -878,8 +1017,8 @@ fortune() {
                     '       rununtil --target=&lt;impossible&gt;',
                     '',
                     'DESCRIPTION',
-                    '       a vienna-based browser engineering consultancy.',
-                    '       specialises in chromium, blink, pdfium, and shipping CLs.',
+                    '       a vienna-based independent web platform engineering studio.',
+                    '       chromium, gecko, webkit -- and shipping changes upstream.',
                     '',
                     'SEE ALSO',
                     '       <span class="link" data-cmd="about">about</span>(1), <span class="link" data-cmd="chromium">chromium</span>(1), <span class="link" data-cmd="contact">contact</span>(1)'
