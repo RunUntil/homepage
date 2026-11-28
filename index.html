@@ -492,7 +492,7 @@
             <img src="logo.png" alt="RunUntil Technologies" class="logo">
         </div>
 
-        <section class="terminal" aria-label="RunUntil terminal" id="terminal">
+        <section class="terminal" aria-label="RunUntil terminal" id="terminal" tabindex="0">
             <div class="terminal-bar">
                 <span class="terminal-dot red"></span>
                 <span class="terminal-dot yellow"></span>
@@ -1021,28 +1021,16 @@ fortune() {
         });
 
         // Focus / key input
-        let focused = false;
-        function focus() {
-            focused = true;
+        terminal.addEventListener('click', () => terminal.focus());
+        terminal.addEventListener('focus', () => {
             if (cursorEl) cursorEl.style.background = 'var(--accent)';
-        }
-        function blur() {
-            focused = false;
+        });
+        terminal.addEventListener('blur', () => {
             if (cursorEl) cursorEl.style.background = 'var(--text-dim)';
-        }
-
-        terminal.addEventListener('click', focus);
-        document.addEventListener('click', (e) => {
-            if (!terminal.contains(e.target)) blur();
         });
 
         document.addEventListener('keydown', (e) => {
-            if (!introDone) return;
-            if (!focused) {
-                // If user starts typing while not focused, focus the terminal
-                if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) focus();
-                else return;
-            }
+            if (!introDone || document.activeElement !== terminal) return;
             if (e.metaKey || e.ctrlKey) {
                 if (e.key.toLowerCase() === 'l') { e.preventDefault(); COMMANDS.clear(); showPrompt(); }
                 return;
@@ -1073,16 +1061,6 @@ fortune() {
                     inputBuf = '';
                 }
                 renderInput();
-            } else if (e.key === 'Tab') {
-                e.preventDefault();
-                const names = Object.keys(COMMANDS);
-                const matches = names.filter(n => n.startsWith(inputBuf));
-                if (matches.length === 1) {
-                    inputBuf = matches[0] + ' ';
-                    renderInput();
-                } else if (matches.length > 1) {
-                    print('<span class="out">' + matches.join('  ') + '</span>');
-                }
             } else if (e.key.length === 1) {
                 inputBuf += e.key;
                 renderInput();
