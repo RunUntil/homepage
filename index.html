@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RunUntil Technologies GmbH - Full-Stack Down to the Compiler</title>
-    <meta name="description" content="Deep-tech engineering studio in Vienna. Product to web platform to browser engine to compiler -- and through every review process in between.">
+    <title>RunUntil Technologies GmbH - Independent Web Platform Engineering</title>
+    <meta name="description" content="Independent web platform engineering from Vienna. Chromium, Gecko, WebKit -- we investigate and fix problems at the layer where they originate, upstream.">
     <meta name="color-scheme" content="dark light">
 
     <!-- Favicons -->
@@ -16,8 +16,8 @@
     <!-- OpenGraph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RunUntil Technologies">
-    <meta property="og:title" content="RunUntil Technologies - Full-Stack Down to the Compiler">
-    <meta property="og:description" content="We once fixed a compiler to fix a browser bug. We run until it ships.">
+    <meta property="og:title" content="RunUntil Technologies - Independent Web Platform Engineering">
+    <meta property="og:description" content="Chromium. Gecko. WebKit. We investigate and fix web platform problems where they originate -- and upstream.">
     <meta property="og:url" content="https://www.rununtil.com/">
     <meta property="og:image" content="https://www.rununtil.com/og-image.png">
     <meta property="og:image:width" content="512">
@@ -25,8 +25,8 @@
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="RunUntil Technologies - Full-Stack Down to the Compiler">
-    <meta name="twitter:description" content="We once fixed a compiler to fix a browser bug. We run until it ships.">
+    <meta name="twitter:title" content="RunUntil Technologies - Independent Web Platform Engineering">
+    <meta name="twitter:description" content="Chromium. Gecko. WebKit. We investigate and fix web platform problems where they originate -- and upstream.">
     <meta name="twitter:image" content="https://www.rununtil.com/og-image.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -353,6 +353,35 @@
         .gauntlet-cell h3::before { content: '[ok] '; color: var(--green); font-weight: 400; }
         .gauntlet-cell p { font-size: 0.8rem; color: var(--text-dim); }
 
+        .cases { margin-top: 2rem; display: flex; flex-direction: column; }
+        .case {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 1.2rem;
+            padding: 0.9rem 0;
+            border-top: 1px solid var(--border);
+            align-items: baseline;
+        }
+        .case:first-child { border-top: none; }
+        .case-tag {
+            color: var(--green);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+        .case-tag.review { color: var(--accent); }
+        .case-title { color: var(--text); font-size: 0.88rem; font-weight: 600; }
+        .case-desc { color: var(--text-dim); font-size: 0.82rem; display: block; margin-top: 0.15rem; }
+        .case-links { margin-top: 0.35rem; font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+        .case-links a { color: var(--accent); text-decoration: none; }
+        .case-links a:hover { text-decoration: underline; }
+        .more-notes { margin-top: 1.4rem; font-size: 0.82rem; }
+        .more-notes a { color: var(--accent); text-decoration: none; }
+        .more-notes a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .case { grid-template-columns: 1fr; gap: 0.15rem; }
+        }
+
         /* CTA */
         .cta-block {
             border: 1px solid var(--border);
@@ -377,7 +406,6 @@
         }
         .btn:hover { transform: translateY(-2px); }
         .btn.primary { background: var(--accent); color: #17120a; }
-        .btn.ghost { color: var(--accent); background: transparent; }
 
         @media (max-width: 640px) {
             .ladder-row { grid-template-columns: 1fr; gap: 0.15rem; }
@@ -464,7 +492,7 @@
             <img src="logo.png" alt="RunUntil Technologies" class="logo">
         </div>
 
-        <section class="terminal" aria-label="RunUntil terminal" id="terminal">
+        <section class="terminal" aria-label="RunUntil terminal" id="terminal" tabindex="0">
             <div class="terminal-bar">
                 <span class="terminal-dot red"></span>
                 <span class="terminal-dot yellow"></span>
@@ -483,11 +511,11 @@
         <section id="depth" aria-label="Range across the stack">
             <p class="section-label">rununtil <span class="flag">--map</span> ./stack</p>
             <h2 class="section-title">Most teams stop at a boundary.<br><em>We don't have one.</em></h2>
-            <p class="section-copy">Product code, web platform, browser engine, system internals, compiler toolchain -- <strong>one head, whole stack.</strong> When the root cause moves down a layer, we follow it.</p>
+            <p class="section-copy">Independent web platform engineering. Product code, web platform, browser engine, system internals, compiler toolchain -- <strong>one head, whole stack.</strong> When the root cause moves down a layer, we follow it.</p>
             <div class="ladder">
                 <div class="ladder-row"><span class="ladder-layer">product</span><span class="ladder-desc">apps, tooling, automation -- the thing users touch</span></div>
                 <div class="ladder-row"><span class="ladder-layer">web platform</span><span class="ladder-desc">html / css / js apis, specs, web platform tests</span></div>
-                <div class="ladder-row"><span class="ladder-layer">browser engine</span><span class="ladder-desc">chromium, blink, pdfium, v8 -- rendering, loading, lifecycle</span></div>
+                <div class="ladder-row"><span class="ladder-layer">browser engine</span><span class="ladder-desc">chromium / blink, gecko, webkit, pdfium, v8 -- rendering, loading, lifecycle</span></div>
                 <div class="ladder-row"><span class="ladder-layer">system</span><span class="ladder-desc">networking, ipc, gpu, codecs, memory, sandboxing</span></div>
                 <div class="ladder-row deep"><span class="ladder-layer">toolchain</span><span class="ladder-desc">llvm, clang, rust -- yes, the compiler itself</span></div>
             </div>
@@ -519,21 +547,64 @@
             <h2 class="section-title">Writing the code is half the job.<br><em>Landing it is the other half.</em></h2>
             <p class="section-copy">Big open-source trees are guarded by review culture, owners, style rules, try bots, and standards processes. We have moved hundreds of changes through them -- we know how to get things <strong>moving</strong>.</p>
             <div class="gauntlet">
-                <div class="gauntlet-cell"><h3>upstream review</h3><p>gerrit, github, phabricator -- reviewers across chromium, llvm, and friends</p></div>
+                <div class="gauntlet-cell"><h3>upstream review</h3><p>gerrit, phabricator, github -- reviewers across chromium, gecko, webkit, llvm, and friends</p></div>
                 <div class="gauntlet-cell"><h3>owners &amp; areas</h3><p>finding the right people, splitting changes so they can say yes quickly</p></div>
                 <div class="gauntlet-cell"><h3>proof &amp; testing</h3><p>regression tests, web platform tests, fuzzers, try bots kept green</p></div>
                 <div class="gauntlet-cell"><h3>specs &amp; process</h3><p>standards positions, intents, feature flags, metrics -- shipping the official way</p></div>
             </div>
         </section>
 
+        <section id="cases" aria-label="Upstream work">
+            <p class="section-label">rununtil <span class="flag">--log</span> ./upstream</p>
+            <h2 class="section-title">The work is <em>upstream.</em></h2>
+            <p class="section-copy">A few changes from the engines themselves. Some are landed; others are still going through review.</p>
+            <div class="cases">
+                <div class="case">
+                    <span class="case-tag review">[in progress]</span>
+                    <div>
+                        <span class="case-title">Scoped view transitions</span>
+                        <span class="case-desc">Implementing in Gecko and WebKit, with Chromium as a reference and shared Web Platform Tests to compare behavior.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/cross-engine-view-transitions.html">notes</a>
+                            <a href="https://github.com/WebKit/WebKit/pull/81741">webkit stack</a>
+                            <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075158">gecko tracking</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">Early Hints timing in Gecko and WebKit</span>
+                        <span class="case-desc">Resource Timing changes for interim HTTP responses in both engines.</span>
+                        <span class="case-links">
+                            <a href="https://phabricator.services.mozilla.com/D276668">gecko revision</a>
+                            <a href="https://github.com/WebKit/WebKit/pull/55467">webkit change</a>
+                        </span>
+                    </div>
+                </div>
+                <div class="case">
+                    <span class="case-tag">[landed]</span>
+                    <div>
+                        <span class="case-title">Native lazy loading for video and audio</span>
+                        <span class="case-desc">Chromium implementation of a Squarespace-led standards effort, with specification and Web Platform Tests.</span>
+                        <span class="case-links">
+                            <a href="https://www.januschka.com/chromium-video-lazy-loading.html">notes</a>
+                            <a href="https://crrev.com/c/7511253">chromium change</a>
+                            <a href="https://github.com/whatwg/html/pull/11980">html spec</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <p class="more-notes">more from the browser engines, codecs, and toolchains &rarr; <a href="https://www.januschka.com">engineering notes</a></p>
+        </section>
+
         <section aria-label="Contact">
             <div class="cta-block">
                 <p class="cta-line">rununtil --start</p>
                 <h2 class="section-title">Blocked below your codebase?<br>Need something the platform can't do yet?</h2>
-                <p class="section-copy" style="margin-bottom: 1.6rem;">Bring the problem. We'll tell you honestly which layer it lives in and what it takes to fix or build it -- all the way down if necessary.</p>
+                <p class="section-copy" style="margin-bottom: 1.6rem;">Bring the problem. We investigate browser regressions, build missing platform capabilities, and work on sponsored changes upstream. We'll tell you which layer it lives in and what a realistic scope looks like. Review and release decisions belong to the upstream projects.</p>
                 <div class="cta-actions">
                     <a class="btn primary" href="mailto:helmut@januschka.com?subject=RunUntil%20inquiry">helmut@januschka.com</a>
-                    <a class="btn ghost" href="#terminal" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">back to the terminal</a>
                 </div>
             </div>
         </section>
@@ -644,7 +715,7 @@
         async function intro() {
             await typeHTML(line1, '<span class="prompt">$</span> <span class="cmd">rununtil </span><span class="flag">--target</span><span class="cmd">=impossible</span>\n', 35);
             await wait(250);
-            await typeHTML(line2, '<span class="out">  building things that shouldn\'t exist...</span>\n', 18);
+            await typeHTML(line2, '<span class="out">  independent web platform engineering -- chromium / gecko / webkit</span>\n', 18);
             await wait(400);
             line3.innerHTML = '<span class="prompt">$</span> <span class="cmd">rununtil </span><span class="word" id="rot"></span>\n';
             const rot = document.getElementById('rot');
@@ -759,6 +830,7 @@ const FORTUNES = [
                     '  <span class="word">blog</span>            open januschka.com (personal)',
                     '  <span class="word">stack</span>           tech stack',
                     '  <span class="word">projects</span>        focus areas',
+                    '  <span class="word">cases</span>          upstream case studies',
                     '  <span class="word">fortune</span>         words of wisdom from the build queue',
                     '  <span class="word">cowsay</span> &lt;msg&gt;    moo.',
                     '  <span class="word">coffee</span>          critical infrastructure',
@@ -774,10 +846,11 @@ const FORTUNES = [
             about() {
                 return [
                     'RunUntil Technologies GmbH',
-                    '  -- consulting & browser engineering',
+                    '  -- independent web platform engineering',
+                    '  -- chromium . gecko . webkit . web standards . upstream',
                     '  -- based in vienna, austria',
                     '',
-                    '  <span class="link" data-cmd="contact">contact</span> for inquiries.'
+                    '  <span class="link" data-cmd="cases">cases</span> for proof, <span class="link" data-cmd="contact">contact</span> for inquiries.'
                 ].join('\n');
             },
             contact() {
@@ -798,19 +871,30 @@ const FORTUNES = [
 stack() {
                 return [
                     '  languages : C++  Rust  TypeScript  Python',
-                    '  platforms : chromium  blink  pdfium  llvm  v8',
+                    '  engines   : chromium/blink  gecko  webkit  pdfium  v8',
                     '  systems   : wayland  vaapi  dns  ipc  shared-memory',
-                    '  tooling   : clang-tidy  gerrit  git  pi'
+                    '  standards : w3c/whatwg specs  web platform tests',
+                    '  tooling   : clang-tidy  gerrit  phabricator  git  pi'
                 ].join('\n');
             },
             projects() {
                 return [
                     '- chromium / blink / pdfium engineering',
-                    '- web platform features (lazy media, focus, speculation rules)',
+                    '- gecko and webkit upstream contributions',
+                    '- web platform features (lazy media, view transitions, focus, speculation rules)',
                     '- video / codec work (av1, jpeg xl, vaapi)',
                     '- networking internals (https-rr, hev3)',
                     '- llvm / clang-tidy checks',
                     '- developer tooling and ai-assisted workflows'
+                ].join('\n');
+            },
+            cases() {
+                return [
+                    '  <span class="word">[in progress]</span> scoped view transitions -- <span class="link" data-href="https://github.com/WebKit/WebKit/pull/81741">webkit</span> + <span class="link" data-href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075158">gecko</span>',
+                    '  <span class="ok">[landed]</span>      early hints timing -- <span class="link" data-href="https://phabricator.services.mozilla.com/D276668">gecko</span> + <span class="link" data-href="https://github.com/WebKit/WebKit/pull/55467">webkit</span>',
+                    '  <span class="ok">[landed]</span>      media lazy loading -- <span class="link" data-href="https://crrev.com/c/7511253">chromium</span> + <span class="link" data-href="https://github.com/whatwg/html/pull/11980">spec</span>',
+                    '',
+                    '  more: <span class="link" data-href="https://www.januschka.com">januschka.com</span>'
                 ].join('\n');
             },
 fortune() {
@@ -878,8 +962,8 @@ fortune() {
                     '       rununtil --target=&lt;impossible&gt;',
                     '',
                     'DESCRIPTION',
-                    '       a vienna-based browser engineering consultancy.',
-                    '       specialises in chromium, blink, pdfium, and shipping CLs.',
+                    '       a vienna-based independent web platform engineering studio.',
+                    '       chromium, gecko, webkit -- and shipping changes upstream.',
                     '',
                     'SEE ALSO',
                     '       <span class="link" data-cmd="about">about</span>(1), <span class="link" data-cmd="chromium">chromium</span>(1), <span class="link" data-cmd="contact">contact</span>(1)'
@@ -937,28 +1021,16 @@ fortune() {
         });
 
         // Focus / key input
-        let focused = false;
-        function focus() {
-            focused = true;
+        terminal.addEventListener('click', () => terminal.focus());
+        terminal.addEventListener('focus', () => {
             if (cursorEl) cursorEl.style.background = 'var(--accent)';
-        }
-        function blur() {
-            focused = false;
+        });
+        terminal.addEventListener('blur', () => {
             if (cursorEl) cursorEl.style.background = 'var(--text-dim)';
-        }
-
-        terminal.addEventListener('click', focus);
-        document.addEventListener('click', (e) => {
-            if (!terminal.contains(e.target)) blur();
         });
 
         document.addEventListener('keydown', (e) => {
-            if (!introDone) return;
-            if (!focused) {
-                // If user starts typing while not focused, focus the terminal
-                if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) focus();
-                else return;
-            }
+            if (!introDone || document.activeElement !== terminal) return;
             if (e.metaKey || e.ctrlKey) {
                 if (e.key.toLowerCase() === 'l') { e.preventDefault(); COMMANDS.clear(); showPrompt(); }
                 return;
@@ -989,16 +1061,6 @@ fortune() {
                     inputBuf = '';
                 }
                 renderInput();
-            } else if (e.key === 'Tab') {
-                e.preventDefault();
-                const names = Object.keys(COMMANDS);
-                const matches = names.filter(n => n.startsWith(inputBuf));
-                if (matches.length === 1) {
-                    inputBuf = matches[0] + ' ';
-                    renderInput();
-                } else if (matches.length > 1) {
-                    print('<span class="out">' + matches.join('  ') + '</span>');
-                }
             } else if (e.key.length === 1) {
                 inputBuf += e.key;
                 renderInput();
